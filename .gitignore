@@ -1,0 +1,251 @@
+# ============================================================
+# Vault87 .gitignore
+# Build artifacts, tool caches, and editor/OS noise.
+# Source, project files (.ioc, .xpr, .kicad_*), and docs stay in.
+# ============================================================
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+.directory
+
+# ---------- Editors / IDEs ----------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+.cache/
+compile_commands.json
+
+# ---------- Secrets / local config ----------
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+*.local
+
+# ---------- Scratch ----------
+tmp/
+scratch/
+*.tmp
+*.bak
+*.orig
+
+# ============================================================
+# MCU / STM32 / embedded C
+# ============================================================
+
+# Build output
+build/
+cmake-build-*/
+Debug/
+Release/
+out/
+*.o
+*.obj
+*.d
+*.a
+*.lib
+*.su
+*.cyclo
+*.elf
+*.hex
+*.bin
+*.srec
+*.map
+*.lst
+*.list
+*.axf
+*.sct
+*.dep
+*.crf
+*.htm
+*.lnp
+*.bak
+
+# STM32CubeIDE / Eclipse (keep .project, .cproject, .ioc)
+.settings/
+.metadata/
+.mxproject
+*.launch.bak
+RemoteSystemsTempFiles/
+
+# STM32CubeMX generated backups
+*.ioc.bak
+
+# Keil / IAR
+*.uvguix.*
+*.uvoptx
+RTE/
+EWARM/settings/
+EWARM/*/
+*.dep
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# OpenOCD / debug dumps
+*.gdb_history
+.gdb_history
+core
+core.*
+
+# ============================================================
+# FPGA
+# ============================================================
+
+# Xilinx Vivado / ISE
+.Xil/
+*.jou
+*.log
+*.str
+*.backup.jou
+*.backup.log
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.srcs/sources_1/bd/*/hdl/
+*.srcs/sources_1/bd/*/ip/
+*.xpe
+webtalk*
+usage_statistics_webtalk.*
+vivado*.str
+hs_err_pid*
+
+# Intel Quartus
+db/
+incremental_db/
+output_files/
+simulation/
+*.qws
+*.rpt
+*.summary
+*.smsg
+*.pin
+*.sof
+*.pof
+*.jdi
+*.done
+
+# Lattice Diamond / Radiant
+impl*/
+*.ngd
+*.ncd
+*.twr
+*.bit
+*.bgn
+
+# Open-source toolchain (Yosys / nextpnr / icestorm / apicula / openFPGALoader)
+*.json.bak
+*.asc
+*.config
+*.blif
+*.dfu
+*.svf
+*.rbf
+
+# Simulation (Verilator / Icarus / GHDL / ModelSim / GTKWave)
+obj_dir/
+*.vcd
+*.fst
+*.ghw
+*.vvp
+work/
+work-obj*.cf
+transcript
+vsim.wlf
+modelsim.ini
+*.wlf
+*.lxt
+*.lxt2
+
+# Don't ignore actual bitstreams you deliberately release:
+# git add -f path/to/design.bit
+
+# ============================================================
+# PCB / EDA
+# ============================================================
+
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+*-cache.lib
+*-rescue.lib
+*-rescue.dcm
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_pro-bak
+_autosave-*
+*.000
+*.bak
+*.net.bak
+.history/
+
+# Generated fab output (regenerate from source; commit releases deliberately)
+gerbers/
+fab/
+production/
+*.gbr
+*.gbrjob
+*.drl
+*.gtl
+*.gbl
+*.gto
+*.gbo
+*.gts
+*.gbs
+*.gtp
+*.gbp
+*.gm1
+*.zip
+
+# Altium / EAGLE / misc
+History/
+__Previews/
+Project\ Logs*/
+Project\ Outputs*/
+*.PcbDocPreview
+*.SchDocPreview
+*.eagle_lock
+*.b#*
+*.s#*
+*.l#*
+
+# Libraries cache from downloads (keep your own symbols/footprints under lib/)
+3rdparty/
+
+# ============================================================
+# Python (scripts, notebooks, tooling)
+# ============================================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================================
+# Data captures (logic analyzer, scope, serial logs)
+# Large binary captures are usually better stored outside git.
+# ============================================================
+*.sr
+*.sal
+*.csv.gz
+captures/
+*.pcapng
