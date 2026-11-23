@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NUCLEO-G474RE Board Explorer</title>
+<meta name="description" content="Interactive map of the ST NUCLEO-G474RE (MB1367): every header pin, jumper, solder bridge and part, with alternate functions and electrical limits.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">NUCLEO-G474RE</span>
+      <span class="brand-sub">MB1367 board explorer</span>
+    </div>
+
+    <div class="search" id="search">
+      <label class="visually-hidden" for="q">Search pins, functions and parts</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Search: PA5, D13, I2C1_SCL, SB17, JP5 ...  ( / )">
+      <ul class="search-results" id="results" role="listbox" hidden></ul>
+    </div>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Board side">
+        <button type="button" id="side-top" class="is-on" aria-pressed="true">Top</button>
+        <button type="button" id="side-bottom" aria-pressed="false">Bottom</button>
+      </div>
+      <button type="button" class="tgl is-on" id="tgl-labels" aria-pressed="true" title="Show or hide the pin name columns beside the board">Pin names</button>
+      <button type="button" class="tgl" id="tgl-photo" aria-pressed="false" title="Swap the drawing for the photo from the user manual">Photo</button>
+      <button type="button" class="tgl" id="tgl-theme" title="Switch between light and dark">Theme</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage" id="stage" aria-label="Board view">
+      <div class="filterbar" id="filterbar" role="group" aria-label="Highlight pins by capability"></div>
+
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drawing of the NUCLEO-G474RE board. Use the panel on the right to browse it with the keyboard.">
+        <defs>
+          <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path class="grid-minor" d="M5 0V10M0 5H10"/>
+            <path class="grid-major" d="M0 0V10M0 0H10"/>
+          </pattern>
+        </defs>
+        <g id="viewport">
+          <rect class="grid-bg" x="-2000" y="-2000" width="4000" height="4000" fill="url(#grid)"/>
+          <g id="scene"></g>
+        </g>
+      </svg>
+
+      <div class="zoomctl" role="group" aria-label="Zoom">
+        <button type="button" id="z-out" title="Zoom out ( - )" aria-label="Zoom out">&minus;</button>
+        <output id="z-val" title="Pixels per millimetre">100%</output>
+        <button type="button" id="z-in" title="Zoom in ( + )" aria-label="Zoom in">+</button>
+        <button type="button" id="z-fit" title="Fit the board ( 0 )">Fit</button>
+      </div>
+
+      <div class="hud" aria-hidden="true">
+        <span class="hud-xy" id="hud-xy"></span>
+        <span class="scalebar"><span class="scalebar-line" id="scale-line"></span><span id="scale-text">10 mm</span></span>
+      </div>
+
+      <div class="tooltip" id="tip" hidden></div>
+    </section>
+
+    <aside class="panel" id="panel" aria-label="Details">
+      <div class="panel-inner" id="panel-inner"></div>
+    </aside>
+  </main>
+</div>
+
+<noscript><p style="padding:2rem">This page draws the board with JavaScript. Enable it in your browser to use the explorer.</p></noscript>
+
+<script src="mcu-data.js"></script>
+<script src="board-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
